@@ -603,7 +603,7 @@ process Dedup_Transcripts {
                -sc 1 \\
                -r 0 \\
                -g 0 \\
-               -d 100 \\
+               -d 100
 
 
     CLUSTER_COMMAND="!!"
@@ -796,7 +796,7 @@ process Cluster_miRNAs {
                -r 0 \\
                -d 100 \\
                -p 1 \\
-               -g 1 \\
+               -g 1
 
     # -sc : sort .clustr file by cluster size
     # -c  : required identity proportion
