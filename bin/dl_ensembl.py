@@ -326,7 +326,7 @@ def dl_ensembl(db_settings_file, out_settings_file, use_query=None, use_cache=Tr
 
         # If the query is mRNA, then remove all transcripts without a
         #   a corresponding RefSeq peptide ID.
-        if query_name == 'mRNA':
+        if query_name == 'protein_coding':
             detail_df = detail_df.loc[detail_df['RefSeq peptide ID'] != '']
             keep_mRNA_seqs = {c for c in detail_df.index}
 
@@ -407,7 +407,7 @@ def dl_ensembl(db_settings_file, out_settings_file, use_query=None, use_cache=Tr
         detail_df.to_csv(out_detail_name, sep=out_settings['detail_delim_char'])
 
         # -- Query biomart for sequences --
-        if query_name in ['mRNA', 'lncRNA']:
+        if query_name in ['protein_coding', 'lncRNA']:
             use_sequence_attributes = sequence_attributes + ['cdna']
         else:
             use_sequence_attributes = sequence_attributes + ['transcript_exon_intron']
@@ -419,9 +419,9 @@ def dl_ensembl(db_settings_file, out_settings_file, use_query=None, use_cache=Tr
 
         seq_df = retry_query(dataset, attributes=use_sequence_attributes, filters=filters)
 
-        # If mRNA query, retain only where a RefSeq Peptide ID is associated
-        if query_name == 'mRNA':
-            print('  - Culling mRNA to only those with RefSeq Peptide ID')
+        # If protein_coding query, retain only where a RefSeq Peptide ID is associated
+        if query_name == 'protein_coding':
+            print('  - Culling protein_coding to only those with RefSeq Peptide ID')
             sys.stdout.flush()
             seq_df = seq_df.loc[seq_df['Transcript stable ID'].isin(keep_mRNA_seqs)]
 
