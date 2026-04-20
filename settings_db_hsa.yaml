@@ -37,7 +37,7 @@
    tRNA:
      version: "2013-12"
      source: "Genomic tRNA Database"
-     url: "http://gtrnadb.ucsc.edu/genomes/eukaryota/Hsapi38/hg38-tRNAs.tar.gz"
+     url: "https://gtrnadb.org/genomes/eukaryota/Hsapi38/hg38-tRNAs.tar.gz"
      detail: "genomic tRNA database http://gtrnadb.ucsc.edu/"
      # Commands to prepare output of wget for sequence processing -> prepped_name
      #   Double quote characters (") are disallowed
