@@ -2,7 +2,7 @@
  title: hsa-110-dev1
  ensembl_db_ver: 110
  ensembl_db_release_date: 2023-Jul
- ensembl_db_url: 'http://www.ensembl.org'
+ ensembl_db_url: 'http://jul2023.archive.ensembl.org'
  ensembl_hkref_db_ver: 110-dev1
  ensembl_biomart_dataset: 'hsapiens_gene_ensembl'
  ensembl_biotype_sets:
